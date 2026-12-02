@@ -3,28 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Практикум: Галерея изображений | Объединённый проект</title>
+    <title>Финальный проект — Интерактивная галерея изображений</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
         }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a2e;
-            color: #eee;
+            background: #dceeff;
+            color: #12263f;
             overflow: hidden;
             height: 100vh;
         }
 
-        .presentation-container {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
+        .presentation-container { position: relative; width: 100%; height: 100%; overflow: hidden; }
 
         .slides {
             display: flex;
@@ -33,269 +33,293 @@
             transition: transform 0.5s ease-in-out;
         }
 
+        .slide-input {
+            width: 56px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px dashed rgba(23, 78, 133, 0.45);
+            color: #17324f;
+            font-size: 0.9rem;
+            font-family: inherit;
+            text-align: center;
+            outline: none;
+            cursor: text;
+            -moz-appearance: textfield;
+            user-select: auto;
+            -webkit-user-select: auto;
+        }
+
+        .slide-input:focus {
+            border-bottom: 1px solid #2196f3;
+            background: rgba(33, 150, 243, 0.10);
+            border-radius: 6px 6px 0 0;
+        }
+
+        .slide-input::-webkit-outer-spin-button,
+        .slide-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
         .slide {
             min-width: 100%;
             height: 100%;
-            overflow-y: auto;
-            padding: 2rem 3rem;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            overflow: hidden;
+            padding: 3rem 4rem;
+            background: linear-gradient(135deg, #eaf6ff, #cfe8ff, #e3f2fd);
             scrollbar-width: thin;
+            scrollbar-color: #7cb8e8 #dbeaf8;
         }
 
-        .slide::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .slide::-webkit-scrollbar-track {
-            background: #2d2d44;
-        }
-
-        .slide::-webkit-scrollbar-thumb {
-            background: #6c63ff;
-            border-radius: 10px;
-        }
+        .slide::-webkit-scrollbar { width: 8px; }
+        .slide::-webkit-scrollbar-track { background: #dbeaf8; }
+        .slide::-webkit-scrollbar-thumb { background: #7cb8e8; border-radius: 10px; }
 
         .slide-content {
-            max-width: 1300px;
+            max-width: 1200px;
+            max-height: 100%;
+            overflow-y: auto;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(8px);
             border-radius: 32px;
-            padding: 2rem;
-            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2.5rem;
+            box-shadow: 0 25px 45px rgba(23, 78, 133, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.9);
         }
 
+        .slide-content::-webkit-scrollbar { width: 8px; }
+        .slide-content::-webkit-scrollbar-track { background: #dbeaf8; border-radius: 10px; }
+        .slide-content::-webkit-scrollbar-thumb { background: #7cb8e8; border-radius: 10px; }
+
         h1 {
-            font-size: 3rem;
-            background: linear-gradient(135deg, #fff, #a0a0ff);
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #0d47a1, #42a5f5);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
         }
 
         h2 {
-            font-size: 2rem;
-            color: #ffd966;
-            border-left: 6px solid #6c63ff;
+            font-size: 2.2rem;
+            color: #0d47a1;
+            border-left: 6px solid #2196f3;
             padding-left: 20px;
-            margin: 1rem 0 0.8rem 0;
+            margin: 1.5rem 0 1rem 0;
         }
 
-        h3 {
-            font-size: 1.4rem;
-            color: #a0a0ff;
-            margin: 1rem 0 0.5rem;
-        }
+        h3 { font-size: 1.6rem; color: #173a5e; margin: 1rem 0 0.8rem; }
 
-        .title-slide h1 {
-            font-size: 3.8rem;
-            text-align: center;
-            margin-top: 1rem;
-        }
+        .title-slide h1 { font-size: 4.2rem; text-align: center; margin-top: 1.5rem; }
+        .title-slide .sub { text-align: center; font-size: 1.5rem; color: #43617f; margin-top: 1rem; }
 
-        .title-slide .sub {
-            text-align: center;
-            font-size: 1.3rem;
-            color: #ccc;
-        }
+        p, li { font-size: 1.2rem; line-height: 1.5; margin-bottom: 0.75rem; color: #17324f; }
+        ul, ol, .code-block { margin: 1rem 0 1rem 1.5rem; }
+        li { margin-bottom: 0.6rem; }
 
-        p, li {
-            font-size: 1.1rem;
-            line-height: 1.5;
-            margin-bottom: 0.6rem;
-            color: #f0f0f0;
-        }
-
-        .code-block {
-            background: #0a0a1a;
-            padding: 0.8rem;
+        .code-block, pre {
+            background: #ffffff;
+            padding: 1rem 1.2rem;
             border-radius: 16px;
             font-family: 'Courier New', monospace;
-            font-size: 0.9rem;
-            border-left: 4px solid #6c63ff;
+            font-size: 0.95rem;
+            border-left: 4px solid #2196f3;
             overflow-x: auto;
-            margin: 0.8rem 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin: 0.5rem 0;
+            color: #12314f;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.08);
         }
 
-        .task-card {
-            background: rgba(108, 99, 255, 0.15);
-            border-radius: 24px;
-            padding: 1.2rem;
-            margin: 1rem 0;
-            border: 1px solid rgba(108, 99, 255, 0.4);
+        code {
+            font-family: 'Courier New', monospace;
+            background: rgba(33, 150, 243, 0.15);
+            color: #0b3f6b;
+            padding: 0.2rem 0.4rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
         }
 
         .badge {
-            background: #6c63ff;
+            background: #2196f3;
+            color: #fff;
             padding: 0.2rem 0.8rem;
             border-radius: 30px;
             display: inline-block;
-            font-size: 0.8rem;
-            margin: 0.3rem;
+            font-size: 0.9rem;
+            margin: 0 0.25rem 1rem 0.25rem;
         }
 
+        .task-card {
+            background: rgba(33, 150, 243, 0.08);
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin: 1.2rem 0;
+            border: 1px solid rgba(33, 150, 243, 0.35);
+        }
+
+        .task-card h3 { color: #0d47a1; margin-top: 0; }
+
         .answer-container {
-            margin-top: 0.8rem;
-            border-top: 1px dashed rgba(108, 99, 255, 0.5);
-            padding-top: 0.8rem;
+            margin-top: 1rem;
+            border-top: 1px dashed rgba(33, 150, 243, 0.45);
+            padding-top: 1rem;
         }
 
         .answer-content {
-            background: rgba(0, 30, 30, 0.6);
+            background: #eef7ff;
+            border: 1px solid rgba(33, 150, 243, 0.25);
             border-radius: 16px;
-            padding: 0.8rem;
+            padding: 1rem;
             display: none;
         }
 
-        .answer-content.visible {
-            display: block;
-        }
+        .answer-content.visible { display: block; }
 
         .unlock-btn {
-            background: rgba(108, 99, 255, 0.7);
+            background: #2196f3;
             border: none;
             color: white;
-            font-size: 0.8rem;
-            padding: 0.4rem 0.8rem;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
             border-radius: 40px;
             cursor: pointer;
+            margin-top: 0.5rem;
             transition: 0.2s;
         }
 
-        .unlock-btn:hover {
-            background: #8b84ff;
-        }
+        .unlock-btn:hover { background: #1976d2; transform: scale(1.02); }
 
         .answer-label {
-            font-size: 0.85rem;
-            color: #aaa;
+            font-size: 0.9rem;
+            color: #5b7894;
+            margin-bottom: 0.5rem;
             display: flex;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
         }
 
-        .grid-demo {
+        .example-block {
+            background: rgba(33, 150, 243, 0.08);
+            border-radius: 20px;
+            padding: 1rem 1.5rem;
+            margin: 1.2rem 0;
+            border-left: 4px solid #2196f3;
+        }
+
+        .gallery-preview-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.25rem;
+            border: 1px solid rgba(33, 150, 243, 0.25);
+            box-shadow: 0 10px 24px rgba(23, 78, 133, 0.1);
+            margin-top: 1.2rem;
+        }
+
+        .preview-cards {
             display: grid;
-            gap: 12px;
-            padding: 16px;
-            background: #2d2d44;
-            border-radius: 24px;
-            margin: 1rem 0;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 1rem;
         }
 
-        .gallery-preview {
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        }
-
-        .gallery-preview div {
-            background: #6c63ff;
-            padding: 1rem;
-            border-radius: 16px;
+        .preview-card {
+            background: linear-gradient(135deg, #42a5f5, #1e88e5);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 0.9rem;
             text-align: center;
-            font-size: 2rem;
+            font-weight: 700;
+            box-shadow: 0 6px 14px rgba(18, 49, 79, 0.12);
+        }
+
+        .preview-controls {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .preview-pill {
+            background: rgba(33, 150, 243, 0.12);
+            color: #0d47a1;
+            padding: 0.4rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
         }
 
         .nav-controls {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
+            bottom: 25px;
+            right: 25px;
             display: flex;
             gap: 12px;
             z-index: 100;
         }
 
         .nav-btn {
-            background: rgba(108, 99, 255, 0.8);
+            background: rgba(33, 150, 243, 0.92);
             border: none;
             color: white;
-            font-size: 1.2rem;
+            font-size: 1.4rem;
             font-weight: bold;
-            padding: 10px 20px;
+            padding: 12px 24px;
             border-radius: 60px;
             cursor: pointer;
             backdrop-filter: blur(8px);
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.25);
         }
 
-        .nav-btn:hover {
-            background: #8b84ff;
-        }
+        .nav-btn:hover { background: #1976d2; transform: scale(1.02); }
 
         .slide-number {
             position: fixed;
-            bottom: 20px;
-            left: 20px;
-            background: rgba(0, 0, 0, 0.6);
-            padding: 6px 16px;
+            bottom: 25px;
+            left: 25px;
+            background: rgba(255, 255, 255, 0.85);
+            color: #17324f;
+            padding: 8px 18px;
             border-radius: 40px;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
             z-index: 100;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.15);
         }
 
         .global-unlock {
             position: fixed;
-            bottom: 20px;
-            right: 180px;
-            background: rgba(255, 100, 100, 0.9);
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ef5350;
             border: none;
             color: white;
-            font-size: 0.8rem;
-            padding: 8px 16px;
+            font-size: 0.9rem;
+            padding: 10px 20px;
             border-radius: 40px;
             cursor: pointer;
+            backdrop-filter: blur(4px);
             z-index: 100;
             font-weight: bold;
-        }
-
-        .global-unlock:hover {
-            background: #ff6b6b;
-        }
-
-        .live-demo {
-            background: #0a0a1a;
-            border-radius: 20px;
-            padding: 1rem;
-            margin: 1rem 0;
-            text-align: center;
-        }
-
-        .live-demo button {
-            background: #6c63ff;
-            margin: 0.3rem;
-            padding: 8px 16px;
-            font-size: 0.9rem;
-        }
-
-        .photo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-            gap: 12px;
-            margin-top: 1rem;
-        }
-
-        .photo-card {
-            background: #2d2d44;
-            border-radius: 12px;
-            padding: 0.8rem;
-            text-align: center;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.25);
             transition: 0.2s;
         }
 
-        .photo-card:hover {
-            transform: scale(1.02);
-            background: #6c63ff;
-        }
+        .global-unlock:hover { background: #e53935; transform: translateX(-50%) scale(1.03); }
 
         @media (max-width: 700px) {
-            .slide { padding: 1rem; }
-            .slide-content { padding: 1rem; }
-            h1 { font-size: 1.8rem; }
-            h2 { font-size: 1.3rem; }
-            p, li { font-size: 0.9rem; }
-            .global-unlock { right: 130px; font-size: 0.7rem; padding: 5px 10px; }
-            .nav-btn { padding: 6px 12px; font-size: 1rem; }
+            .slide-input { width: 40px; font-size: 0.8rem; }
+            .slide { padding: 1.5rem; }
+            .slide-content { padding: 1.5rem; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.5rem; }
+            p, li { font-size: 1rem; }
+            pre, .code-block { font-size: 0.8rem; }
+            .preview-cards { grid-template-columns: repeat(2, 1fr); }
+            .global-unlock { font-size: 0.7rem; padding: 6px 12px; bottom: 85px; }
         }
     </style>
 </head>
@@ -303,402 +327,456 @@
 
 <div class="presentation-container">
     <div class="slides" id="slidesContainer">
-        <!-- Слайд 1: Введение -->
+
+        <!-- Слайд 1: Титульный -->
         <div class="slide title-slide">
             <div class="slide-content">
                 <h1>🖼️ Финальный проект</h1>
                 <div class="sub">Создаём интерактивную галерею изображений</div>
-                <div style="margin-top: 2rem; text-align: center;">
+                <div style="margin-top: 2.5rem; text-align: center;">
                     <span class="badge">Переменные</span>
                     <span class="badge">Функции</span>
                     <span class="badge">DOM</span>
                     <span class="badge">События</span>
                 </div>
-                <p style="margin-top: 2rem;">В этом практикуме ты объединишь знания из трёх презентаций:<br>
-                📦 Переменные и типы данных | 🔧 Функции | 🌿 Работа с DOM</p>
-                <p style="margin-top: 1rem;">🎯 <strong>Цель:</strong> создать галерею с фотографиями, где можно добавлять, удалять и искать изображения.</p>
+                <div class="example-block" style="margin-top: 2rem;">
+                    <p>В этом практикуме объединяются знания из трёх тем: <strong>Переменные и типы данных</strong>, <strong>Функции</strong> и <strong>Работа с DOM</strong>.</p>
+                    <p style="margin-bottom: 0;">🎯 <strong>Цель:</strong> создать галерею с фотографиями, где можно добавлять, удалять и искать изображения.</p>
+                </div>
+                <p style="margin-top: 2rem; text-align: center;">← → или кнопки для навигации</p>
             </div>
         </div>
 
-        <!-- Слайд 2: Описание задания -->
+        <!-- Слайд 2: Что нужно сделать? -->
         <div class="slide">
             <div class="slide-content">
                 <h2>📋 Что нужно сделать?</h2>
                 <p>Создать веб-приложение — <strong>фотогалерею</strong> со следующим функционалом:</p>
                 <ul>
-                    <li>✅ Отображение карточек с фотографиями (название + эмодзи/иконка)</li>
+                    <li>✅ Отображение карточек с фотографиями (название + эмодзи или иконка)</li>
                     <li>✅ Кнопка «Добавить фото» — добавляет новую карточку в галерею</li>
                     <li>✅ Кнопка «Удалить последнее» — удаляет последнюю карточку</li>
                     <li>✅ Поле поиска — фильтрует карточки по названию</li>
                     <li>✅ Счётчик количества фотографий</li>
                 </ul>
-                <div class="live-demo">
-                    <p><strong>🎨 Пример того, что у тебя получится:</strong></p>
-                    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-                        <span>🏔️ Горы</span>
-                        <span>🌊 Море</span>
-                        <span>🏙️ Город</span>
-                        <span>🌲 Лес</span>
+                <div class="gallery-preview-box">
+                    <p style="font-weight: 700; color: #0d47a1;">🎨 Пример того, что получится:</p>
+                    <div class="preview-cards">
+                        <div class="preview-card">🏔️ Горы</div>
+                        <div class="preview-card">🌊 Море</div>
+                        <div class="preview-card">🏙️ Город</div>
+                        <div class="preview-card">🌲 Лес</div>
                     </div>
-                    <div style="margin-top: 10px;">
-                        <button style="background:#4caf50;">➕ Добавить</button>
-                        <button style="background:#f44336;">➖ Удалить</button>
-                        <input type="text" placeholder="Поиск..." style="padding:5px; border-radius:20px; border:none;">
+                    <div class="preview-controls">
+                        <span class="preview-pill">➕ Добавить фото</span>
+                        <span class="preview-pill">➖ Удалить последнее</span>
+                        <span class="preview-pill">🔍 Поиск...</span>
+                        <span class="preview-pill">Фото: 4</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Слайд 3: Шаг 1 — HTML структура -->
+        <!-- Слайд 3: Шаг 1 — HTML-структура -->
         <div class="slide">
             <div class="slide-content">
+                <span class="badge">Шаг 1 из 7</span>
+                <span class="badge">HTML-структура</span>
                 <h2>📄 Шаг 1: HTML-структура</h2>
-                <p>Создай базовую разметку: контейнер для галереи, кнопки, поле поиска и счётчик.</p>
                 <div class="task-card">
-                    <p><strong>✏️ Твоя задача:</strong> написать HTML-код.</p>
+                    <h3>Задание: собрать базовую разметку страницы</h3>
+                    <ul>
+                        <li>Создаём внешний контейнер галереи (например, блок с классом <code>gallery-container</code>) и размещаем внутри заголовок с названием галереи.</li>
+                        <li>Добавляем блок управления (например, с классом <code>controls</code>), в который помещаем две кнопки — для добавления фото и для удаления последней карточки, текстовое поле ввода для поиска и элемент счётчика количества фотографий.</li>
+                        <li>Ниже панели управления создаём контейнер-сетку (например, элемент <code>div</code> с классом <code>photo-grid</code> и идентификатором для быстрого поиска из скрипта), куда будут подставляться карточки.</li>
+                        <li>Задаём понятные идентификаторы кнопкам, полю поиска и счётчику, чтобы скрипт мог легко обращаться к каждому элементу.</li>
+                    </ul>
                     <div class="answer-container">
                         <div class="answer-label">
-                            <span>🔐 Проверить решение:</span>
-                            <button class="unlock-btn" data-answer-id="answer1">Показать ответ</button>
+                            <span>🔐 Ответ (решение):</span>
+                            <button type="button" class="unlock-btn" data-answer-id="ans-step-1">Показать ответ</button>
                         </div>
-                        <div id="answer1" class="answer-content">
-                            <div class="code-block">
-&lt;div class="gallery-container"&gt;<br>
-&nbsp;&nbsp;&lt;h2&gt;Моя галерея&lt;/h2&gt;<br>
-&nbsp;&nbsp;&lt;div class="controls"&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;button id="addBtn"&gt;➕ Добавить фото&lt;/button&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;button id="removeBtn"&gt;➖ Удалить последнее&lt;/button&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;input type="text" id="searchInput" placeholder="Поиск..."&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;span id="counter"&gt;Фото: 0&lt;/span&gt;<br>
-&nbsp;&nbsp;&lt;/div&gt;<br>
-&nbsp;&nbsp;&lt;div id="gallery" class="photo-grid"&gt;&lt;/div&gt;<br>
-&lt;/div&gt;
-                            </div>
+                        <div id="ans-step-1" class="answer-content">
+                            <pre>&lt;div class="gallery-container"&gt;
+    &lt;h2&gt;Моя галерея&lt;/h2&gt;
+    &lt;div class="controls"&gt;
+        &lt;button id="addBtn"&gt;➕ Добавить фото&lt;/button&gt;
+        &lt;button id="removeBtn"&gt;➖ Удалить последнее&lt;/button&gt;
+        &lt;input type="text" id="searchInput" placeholder="Поиск..."&gt;
+        &lt;span id="counter"&gt;Фото: 0&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div id="gallery" class="photo-grid"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
                         </div>
                     </div>
                 </div>
-                <p>💡 <strong>Совет:</strong> используй <code>div</code> с классом <code>photo-grid</code> для отображения карточек.</p>
             </div>
         </div>
 
-        <!-- Слайд 4: Шаг 2 — переменные и массив данных -->
+        <!-- Слайд 4: Шаг 2 — Переменные и массив -->
         <div class="slide">
             <div class="slide-content">
+                <span class="badge">Шаг 2 из 7</span>
+                <span class="badge">Данные</span>
                 <h2>📦 Шаг 2: Переменные и массив</h2>
-                <p>Объяви переменную <code>let photos</code> — массив объектов с данными о фото.</p>
                 <div class="task-card">
-                    <p><strong>✏️ Задача:</strong> создать массив с 3-4 начальными фотографиями. Каждый объект содержит <code>id</code> и <code>name</code>.</p>
+                    <h3>Задание: подготовить массив карточек и счётчик идентификаторов</h3>
+                    <ul>
+                        <li>Объявляем через <code>let</code> изменяемый массив <code>photos</code>, в котором будем хранить все карточки галереи.</li>
+                        <li>Наполняем массив тремя или четырьмя начальными объектами: у каждого объекта должен быть числовой идентификатор (<code>id</code>) и текстовое название с эмодзи (<code>name</code>).</li>
+                        <li>Рядом объявляем переменную <code>nextId</code> со значением на единицу больше последнего идентификатора из стартового массива — она понадобится для выдачи уникального номера каждой новой карточке.</li>
+                    </ul>
                     <div class="answer-container">
                         <div class="answer-label">
-                            <span>🔐 Решение:</span>
-                            <button class="unlock-btn" data-answer-id="answer2">Показать ответ</button>
+                            <span>🔐 Ответ (решение):</span>
+                            <button type="button" class="unlock-btn" data-answer-id="ans-step-2">Показать ответ</button>
                         </div>
-                        <div id="answer2" class="answer-content">
-                            <div class="code-block">
-let photos = [<br>
-&nbsp;&nbsp;{ id: 1, name: "🏔️ Горы" },<br>
-&nbsp;&nbsp;{ id: 2, name: "🌊 Море" },<br>
-&nbsp;&nbsp;{ id: 3, name: "🏙️ Город" },<br>
-&nbsp;&nbsp;{ id: 4, name: "🌲 Лес" }<br>
-];<br>
-let nextId = 5;
-                            </div>
+                        <div id="ans-step-2" class="answer-content">
+                            <pre>let photos = [
+    { id: 1, name: "🏔️ Горы" },
+    { id: 2, name: "🌊 Море" },
+    { id: 3, name: "🏙️ Город" },
+    { id: 4, name: "🌲 Лес" }
+];
+let nextId = 5;</pre>
                         </div>
                     </div>
                 </div>
-                <p>📌 <code>nextId</code> — переменная для генерации новых id.</p>
             </div>
         </div>
 
-        <!-- Слайд 5: Шаг 3 — функция отображения галереи -->
+        <!-- Слайд 5: Шаг 3 — Функция renderGallery() -->
         <div class="slide">
             <div class="slide-content">
+                <span class="badge">Шаг 3 из 7</span>
+                <span class="badge">DOM</span>
                 <h2>🔧 Шаг 3: Функция renderGallery()</h2>
-                <p>Создай функцию, которая отображает все фото из массива в DOM.</p>
                 <div class="task-card">
-                    <p><strong>✏️ Задача:</strong> написать функцию <code>renderGallery()</code>, которая очищает контейнер и добавляет карточки для каждого фото.</p>
+                    <h3>Задание: отрисовать карточки из массива на странице</h3>
+                    <ul>
+                        <li>Создаём функцию <code>renderGallery()</code>, которая будет отвечать за актуальное отображение всех карточек в DOM.</li>
+                        <li>Находим контейнер галереи по его идентификатору и очищаем его внутреннее содержимое, чтобы карточки не дублировались при повторной отрисовке.</li>
+                        <li>Перебираем массив <code>photos</code> методом <code>forEach</code>: для каждого элемента создаём новый блок карточки (<code>div</code>), назначаем ему класс оформления и вставляем внутрь название фотографии.</li>
+                        <li>Добавляем созданную карточку в контейнер галереи и обновляем текст счётчика так, чтобы он показывал текущее количество фотографий.</li>
+                    </ul>
                     <div class="answer-container">
                         <div class="answer-label">
-                            <span>🔐 Решение:</span>
-                            <button class="unlock-btn" data-answer-id="answer3">Показать ответ</button>
+                            <span>🔐 Ответ (решение):</span>
+                            <button type="button" class="unlock-btn" data-answer-id="ans-step-3">Показать ответ</button>
                         </div>
-                        <div id="answer3" class="answer-content">
-                            <div class="code-block">
-function renderGallery() {<br>
-&nbsp;&nbsp;const gallery = document.getElementById('gallery');<br>
-&nbsp;&nbsp;gallery.innerHTML = '';<br>
-&nbsp;&nbsp;photos.forEach(photo => {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;const card = document.createElement('div');<br>
-&nbsp;&nbsp;&nbsp;&nbsp;card.className = 'photo-card';<br>
-&nbsp;&nbsp;&nbsp;&nbsp;card.innerHTML = `&lt;div&gt;${photo.name}&lt;/div&gt;`;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;gallery.appendChild(card);<br>
-&nbsp;&nbsp;});<br>
-&nbsp;&nbsp;document.getElementById('counter').innerText = `Фото: ${photos.length}`;<br>
-}
-                            </div>
+                        <div id="ans-step-3" class="answer-content">
+                            <pre>function renderGallery() {
+    const gallery = document.getElementById('gallery');
+    gallery.innerHTML = '';
+    photos.forEach(photo =&gt; {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.innerHTML = `&lt;div&gt;${photo.name}&lt;/div&gt;`;
+        gallery.appendChild(card);
+    });
+    document.getElementById('counter').innerText = `Фото: ${photos.length}`;
+}</pre>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Слайд 6: Шаг 4 — функция добавления -->
+        <!-- Слайд 6: Шаг 4 — Функция addPhoto() -->
         <div class="slide">
             <div class="slide-content">
+                <span class="badge">Шаг 4 из 7</span>
+                <span class="badge">Функции</span>
                 <h2>➕ Шаг 4: Функция addPhoto()</h2>
-                <p>Создай функцию, которая добавляет новое фото в массив и обновляет галерею.</p>
                 <div class="task-card">
-                    <p><strong>✏️ Задача:</strong> добавить фото с именем, которое вводит пользователь (через <code>prompt</code>).</p>
+                    <h3>Задание: добавить новую карточку по вводу пользователя</h3>
+                    <ul>
+                        <li>Объявляем функцию <code>addPhoto()</code> и запрашиваем у пользователя название нового фото через диалоговое окно <code>prompt</code>, сохраняя ответ в переменную.</li>
+                        <li>Проверяем, что значение не пустое и после удаления лишних пробелов по краям (<code>trim()</code>) в нём действительно есть текст.</li>
+                        <li>Если название корректное — добавляем в массив <code>photos</code> новый объект с текущим <code>nextId</code> (увеличивая счётчик id) и введённым названием, после чего вызываем <code>renderGallery()</code> для обновления страницы.</li>
+                        <li>Если пользователь оставил поле пустым или нажал «Отмена» — выводим предупреждение через <code>alert</code> и не добавляем карточку.</li>
+                    </ul>
                     <div class="answer-container">
                         <div class="answer-label">
-                            <span>🔐 Решение:</span>
-                            <button class="unlock-btn" data-answer-id="answer4">Показать ответ</button>
+                            <span>🔐 Ответ (решение):</span>
+                            <button type="button" class="unlock-btn" data-answer-id="ans-step-4">Показать ответ</button>
                         </div>
-                        <div id="answer4" class="answer-content">
-                            <div class="code-block">
-function addPhoto() {<br>
-&nbsp;&nbsp;let name = prompt("Введите название фото:");<br>
-&nbsp;&nbsp;if (name && name.trim() !== "") {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;photos.push({ id: nextId++, name: name });<br>
-&nbsp;&nbsp;&nbsp;&nbsp;renderGallery();<br>
-&nbsp;&nbsp;} else {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;alert("Название не может быть пустым!");<br>
-&nbsp;&nbsp;}<br>
-}
-                            </div>
+                        <div id="ans-step-4" class="answer-content">
+                            <pre>function addPhoto() {
+    let name = prompt("Введите название фото:");
+    if (name &amp;&amp; name.trim() !== "") {
+        photos.push({ id: nextId++, name: name });
+        renderGallery();
+    } else {
+        alert("Название не может быть пустым!");
+    }
+}</pre>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Слайд 7: Шаг 5 — функция удаления -->
+        <!-- Слайд 7: Шаг 5 — Функция removeLastPhoto() -->
         <div class="slide">
             <div class="slide-content">
+                <span class="badge">Шаг 5 из 7</span>
+                <span class="badge">Массивы</span>
                 <h2>➖ Шаг 5: Функция removeLastPhoto()</h2>
-                <p>Удаляет последний элемент массива и обновляет галерею.</p>
                 <div class="task-card">
+                    <h3>Задание: удалить последнюю карточку из галереи</h3>
+                    <ul>
+                        <li>Создаём функцию <code>removeLastPhoto()</code> и проверяем длину массива <code>photos</code>: есть ли в нём хотя бы одна карточка.</li>
+                        <li>Если в массиве есть элементы — удаляем последний элемент с помощью метода <code>pop()</code> и перерисовываем галерею через <code>renderGallery()</code>.</li>
+                        <li>Если массив пуст — сообщаем пользователю через <code>alert</code>, что удалять больше нечего.</li>
+                    </ul>
                     <div class="answer-container">
                         <div class="answer-label">
-                            <span>🔐 Решение:</span>
-                            <button class="unlock-btn" data-answer-id="answer5">Показать ответ</button>
+                            <span>🔐 Ответ (решение):</span>
+                            <button type="button" class="unlock-btn" data-answer-id="ans-step-5">Показать ответ</button>
                         </div>
-                        <div id="answer5" class="answer-content">
-                            <div class="code-block">
-function removeLastPhoto() {<br>
-&nbsp;&nbsp;if (photos.length > 0) {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;photos.pop();<br>
-&nbsp;&nbsp;&nbsp;&nbsp;renderGallery();<br>
-&nbsp;&nbsp;} else {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;alert("Нет фото для удаления!");<br>
-&nbsp;&nbsp;}<br>
-}
-                            </div>
+                        <div id="ans-step-5" class="answer-content">
+                            <pre>function removeLastPhoto() {
+    if (photos.length &gt; 0) {
+        photos.pop();
+        renderGallery();
+    } else {
+        alert("Нет фото для удаления!");
+    }
+}</pre>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Слайд 8: Шаг 6 — функция поиска -->
+        <!-- Слайд 8: Шаг 6 — Фильтрация (поиск) -->
         <div class="slide">
             <div class="slide-content">
+                <span class="badge">Шаг 6 из 7</span>
+                <span class="badge">Поиск</span>
                 <h2>🔍 Шаг 6: Фильтрация (поиск)</h2>
-                <p>Создай функцию, которая фильтрует фото по введённому тексту и обновляет отображение.</p>
                 <div class="task-card">
+                    <h3>Задание: отфильтровать карточки по строке поиска</h3>
+                    <ul>
+                        <li>Создаём функцию <code>filterGallery()</code>, считываем текущее значение из поля поиска и приводим его к нижнему регистру (<code>toLowerCase()</code>), чтобы регистр букв не мешал поиску.</li>
+                        <li>С помощью метода <code>filter()</code> отбираем из массива <code>photos</code> только те карточки, название которых (также в нижнем регистре) содержит введённую подстроку (<code>includes()</code>).</li>
+                        <li>Очищаем контейнер галереи и отрисовываем в нём только найденные карточки из отфильтрованного списка.</li>
+                        <li>Обновляем текст счётчика так, чтобы было видно, сколько карточек показано из общего количества (например, показано столько-то из всех).</li>
+                    </ul>
                     <div class="answer-container">
                         <div class="answer-label">
-                            <span>🔐 Решение:</span>
-                            <button class="unlock-btn" data-answer-id="answer6">Показать ответ</button>
+                            <span>🔐 Ответ (решение):</span>
+                            <button type="button" class="unlock-btn" data-answer-id="ans-step-6">Показать ответ</button>
                         </div>
-                        <div id="answer6" class="answer-content">
-                            <div class="code-block">
-function filterGallery() {<br>
-&nbsp;&nbsp;const searchText = document.getElementById('searchInput').value.toLowerCase();<br>
-&nbsp;&nbsp;const filtered = photos.filter(photo =><br>
-&nbsp;&nbsp;&nbsp;&nbsp;photo.name.toLowerCase().includes(searchText)<br>
-&nbsp;&nbsp;);<br>
-&nbsp;&nbsp;// отдельная отрисовка отфильтрованных<br>
-&nbsp;&nbsp;const gallery = document.getElementById('gallery');<br>
-&nbsp;&nbsp;gallery.innerHTML = '';<br>
-&nbsp;&nbsp;filtered.forEach(photo => {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;const card = document.createElement('div');<br>
-&nbsp;&nbsp;&nbsp;&nbsp;card.className = 'photo-card';<br>
-&nbsp;&nbsp;&nbsp;&nbsp;card.innerHTML = `&lt;div&gt;${photo.name}&lt;/div&gt;`;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;gallery.appendChild(card);<br>
-&nbsp;&nbsp;});<br>
-&nbsp;&nbsp;document.getElementById('counter').innerText = `Показано: ${filtered.length} / ${photos.length}`;<br>
-}
-                            </div>
+                        <div id="ans-step-6" class="answer-content">
+                            <pre>function filterGallery() {
+    const searchText = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = photos.filter(photo =&gt;
+        photo.name.toLowerCase().includes(searchText)
+    );
+    const gallery = document.getElementById('gallery');
+    gallery.innerHTML = '';
+    filtered.forEach(photo =&gt; {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.innerHTML = `&lt;div&gt;${photo.name}&lt;/div&gt;`;
+        gallery.appendChild(card);
+    });
+    document.getElementById('counter').innerText = `Показано: ${filtered.length} / ${photos.length}`;
+}</pre>
                         </div>
                     </div>
                 </div>
-                <p>💡 Подсказка: используй <code>input</code> событие <code>oninput</code>.</p>
             </div>
         </div>
 
-        <!-- Слайд 9: Шаг 7 — подключение событий (DOM) -->
+        <!-- Слайд 9: Шаг 7 — События и инициализация -->
         <div class="slide">
             <div class="slide-content">
+                <span class="badge">Шаг 7 из 7</span>
+                <span class="badge">События</span>
                 <h2>🎯 Шаг 7: События и инициализация</h2>
-                <p>Назначь обработчики на кнопки и поле поиска. Вызови начальную отрисовку.</p>
                 <div class="task-card">
+                    <h3>Задание: связать элементы управления с функциями и запустить отрисовку</h3>
+                    <ul>
+                        <li>Находим кнопку добавления фото и вешаем на неё обработчик события клика (<code>click</code>), вызывающий функцию <code>addPhoto</code>.</li>
+                        <li>Находим кнопку удаления последней карточки и привязываем к её клику функцию <code>removeLastPhoto</code>.</li>
+                        <li>Находим поле поиска и вешаем на него обработчик события ввода (<code>input</code>), вызывающий <code>filterGallery</code> при каждом изменении текста.</li>
+                        <li>В самом конце вызываем <code>renderGallery()</code>, чтобы стартовые карточки появились на экране сразу после загрузки страницы.</li>
+                    </ul>
                     <div class="answer-container">
                         <div class="answer-label">
-                            <span>🔐 Решение:</span>
-                            <button class="unlock-btn" data-answer-id="answer7">Показать ответ</button>
+                            <span>🔐 Ответ (решение):</span>
+                            <button type="button" class="unlock-btn" data-answer-id="ans-step-7">Показать ответ</button>
                         </div>
-                        <div id="answer7" class="answer-content">
-                            <div class="code-block">
-document.getElementById('addBtn').addEventListener('click', addPhoto);<br>
-document.getElementById('removeBtn').addEventListener('click', removeLastPhoto);<br>
-document.getElementById('searchInput').addEventListener('input', filterGallery);<br>
-renderGallery();
-                            </div>
+                        <div id="ans-step-7" class="answer-content">
+                            <pre>document.getElementById('addBtn').addEventListener('click', addPhoto);
+document.getElementById('removeBtn').addEventListener('click', removeLastPhoto);
+document.getElementById('searchInput').addEventListener('input', filterGallery);
+renderGallery();</pre>
                         </div>
                     </div>
                 </div>
-                <p>📌 <strong>Важно:</strong> весь код нужно обернуть в <code>DOMContentLoaded</code> или разместить в конце <code>&lt;body&gt;</code>.</p>
             </div>
         </div>
 
-        <!-- Слайд 10: Полный готовый код -->
+        <!-- Слайд 10: Полный код галереи -->
         <div class="slide">
             <div class="slide-content">
+                <span class="badge">Проверка</span>
+                <span class="badge">Весь проект</span>
                 <h2>📜 Полный код галереи</h2>
                 <div class="task-card">
+                    <h3>Задание: объединить стили, разметку и JavaScript в один рабочий файл</h3>
+                    <ul>
+                        <li>Описываем стили сетки карточек (<code>photo-grid</code>), оформления каждой карточки (<code>photo-card</code>), панели управления (<code>controls</code>) и внешнего вида кнопок и поля ввода.</li>
+                        <li>Размещаем в теле документа блок галереи с кнопками добавления и удаления, полем поиска, счётчиком и пустым контейнером карточек.</li>
+                        <li>Подключаем или встраиваем скрипт с массивом <code>photos</code>, функциями отрисовки, добавления, удаления и фильтрации, а также привязкой событий и первичным вызовом <code>renderGallery()</code>.</li>
+                    </ul>
                     <div class="answer-container">
                         <div class="answer-label">
-                            <span>🔐 Весь проект целиком:</span>
-                            <button class="unlock-btn" data-answer-id="answerFull">Показать полный код</button>
+                            <span>🔐 Ответ (решение):</span>
+                            <button type="button" class="unlock-btn" data-answer-id="ans-full-code">Показать ответ</button>
                         </div>
-                        <div id="answerFull" class="answer-content">
-                            <div class="code-block" style="max-height: 400px; overflow-y: auto;">
-&lt;!DOCTYPE html&gt;<br>
-&lt;html&gt;<br>
-&lt;head&gt;&lt;style&gt;<br>
-.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px,1fr)); gap: 12px; margin-top: 20px; }<br>
-.photo-card { background: #2d2d44; border-radius: 12px; padding: 1rem; text-align: center; }<br>
-.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }<br>
-button, input { padding: 8px 16px; border-radius: 30px; border: none; }<br>
-button { background: #6c63ff; color: white; cursor: pointer; }<br>
-&lt;/style&gt;&lt;/head&gt;<br>
-&lt;body&gt;<br>
-&lt;div class="gallery-container"&gt;<br>
-&nbsp;&nbsp;&lt;h2&gt;Моя галерея&lt;/h2&gt;<br>
-&nbsp;&nbsp;&lt;div class="controls"&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;button id="addBtn"&gt;➕ Добавить&lt;/button&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;button id="removeBtn"&gt;➖ Удалить&lt;/button&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;input type="text" id="searchInput" placeholder="Поиск..."&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;span id="counter"&gt;Фото: 0&lt;/span&gt;<br>
-&nbsp;&nbsp;&lt;/div&gt;<br>
-&nbsp;&nbsp;&lt;div id="gallery" class="photo-grid"&gt;&lt;/div&gt;<br>
-&lt;/div&gt;<br>
-&lt;script&gt;<br>
-let photos = [<br>
-&nbsp;&nbsp;{ id: 1, name: "🏔️ Горы" },<br>
-&nbsp;&nbsp;{ id: 2, name: "🌊 Море" },<br>
-&nbsp;&nbsp;{ id: 3, name: "🏙️ Город" },<br>
-&nbsp;&nbsp;{ id: 4, name: "🌲 Лес" }<br>
-];<br>
-let nextId = 5;<br>
-function renderGallery() {<br>
-&nbsp;&nbsp;const gallery = document.getElementById('gallery');<br>
-&nbsp;&nbsp;gallery.innerHTML = '';<br>
-&nbsp;&nbsp;photos.forEach(photo => {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;const card = document.createElement('div');<br>
-&nbsp;&nbsp;&nbsp;&nbsp;card.className = 'photo-card';<br>
-&nbsp;&nbsp;&nbsp;&nbsp;card.innerHTML = `&lt;div&gt;${photo.name}&lt;/div&gt;`;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;gallery.appendChild(card);<br>
-&nbsp;&nbsp;});<br>
-&nbsp;&nbsp;document.getElementById('counter').innerText = `Фото: ${photos.length}`;<br>
-}<br>
-function addPhoto() {<br>
-&nbsp;&nbsp;let name = prompt("Введите название фото:");<br>
-&nbsp;&nbsp;if (name && name.trim() !== "") {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;photos.push({ id: nextId++, name: name });<br>
-&nbsp;&nbsp;&nbsp;&nbsp;renderGallery();<br>
-&nbsp;&nbsp;} else alert("Название не может быть пустым!");<br>
-}<br>
-function removeLastPhoto() {<br>
-&nbsp;&nbsp;if (photos.length > 0) { photos.pop(); renderGallery(); }<br>
-&nbsp;&nbsp;else alert("Нет фото для удаления!");<br>
-}<br>
-function filterGallery() {<br>
-&nbsp;&nbsp;const searchText = document.getElementById('searchInput').value.toLowerCase();<br>
-&nbsp;&nbsp;const filtered = photos.filter(photo => photo.name.toLowerCase().includes(searchText));<br>
-&nbsp;&nbsp;const gallery = document.getElementById('gallery');<br>
-&nbsp;&nbsp;gallery.innerHTML = '';<br>
-&nbsp;&nbsp;filtered.forEach(photo => {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;const card = document.createElement('div');<br>
-&nbsp;&nbsp;&nbsp;&nbsp;card.className = 'photo-card';<br>
-&nbsp;&nbsp;&nbsp;&nbsp;card.innerHTML = `&lt;div&gt;${photo.name}&lt;/div&gt;`;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;gallery.appendChild(card);<br>
-&nbsp;&nbsp;});<br>
-&nbsp;&nbsp;document.getElementById('counter').innerText = `Показано: ${filtered.length} / ${photos.length}`;<br>
-}<br>
-document.getElementById('addBtn').onclick = addPhoto;<br>
-document.getElementById('removeBtn').onclick = removeLastPhoto;<br>
-document.getElementById('searchInput').oninput = filterGallery;<br>
-renderGallery();<br>
-&lt;/script&gt;<br>
-&lt;/body&gt;<br>
-&lt;/html&gt;
-                            </div>
+                        <div id="ans-full-code" class="answer-content">
+                            <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Моя галерея&lt;/title&gt;
+    &lt;style&gt;
+        .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; margin-top: 20px; }
+        .photo-card { background: #2d2d44; color: #fff; border-radius: 12px; padding: 1rem; text-align: center; }
+        .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+        button, input { padding: 8px 16px; border-radius: 30px; border: none; }
+        button { background: #6c63ff; color: white; cursor: pointer; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="gallery-container"&gt;
+    &lt;h2&gt;Моя галерея&lt;/h2&gt;
+    &lt;div class="controls"&gt;
+        &lt;button id="addBtn"&gt;➕ Добавить&lt;/button&gt;
+        &lt;button id="removeBtn"&gt;➖ Удалить&lt;/button&gt;
+        &lt;input type="text" id="searchInput" placeholder="Поиск..."&gt;
+        &lt;span id="counter"&gt;Фото: 0&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div id="gallery" class="photo-grid"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+    let photos = [
+        { id: 1, name: "🏔️ Горы" },
+        { id: 2, name: "🌊 Море" },
+        { id: 3, name: "🏙️ Город" },
+        { id: 4, name: "🌲 Лес" }
+    ];
+    let nextId = 5;
+
+    function renderGallery() {
+        const gallery = document.getElementById('gallery');
+        gallery.innerHTML = '';
+        photos.forEach(photo =&gt; {
+            const card = document.createElement('div');
+            card.className = 'photo-card';
+            card.innerHTML = `&lt;div&gt;${photo.name}&lt;/div&gt;`;
+            gallery.appendChild(card);
+        });
+        document.getElementById('counter').innerText = `Фото: ${photos.length}`;
+    }
+
+    function addPhoto() {
+        let name = prompt("Введите название фото:");
+        if (name &amp;&amp; name.trim() !== "") {
+            photos.push({ id: nextId++, name: name });
+            renderGallery();
+        } else alert("Название не может быть пустым!");
+    }
+
+    function removeLastPhoto() {
+        if (photos.length &gt; 0) { photos.pop(); renderGallery(); }
+        else alert("Нет фото для удаления!");
+    }
+
+    function filterGallery() {
+        const searchText = document.getElementById('searchInput').value.toLowerCase();
+        const filtered = photos.filter(photo =&gt; photo.name.toLowerCase().includes(searchText));
+        const gallery = document.getElementById('gallery');
+        gallery.innerHTML = '';
+        filtered.forEach(photo =&gt; {
+            const card = document.createElement('div');
+            card.className = 'photo-card';
+            card.innerHTML = `&lt;div&gt;${photo.name}&lt;/div&gt;`;
+            gallery.appendChild(card);
+        });
+        document.getElementById('counter').innerText = `Показано: ${filtered.length} / ${photos.length}`;
+    }
+
+    document.getElementById('addBtn').onclick = addPhoto;
+    document.getElementById('removeBtn').onclick = removeLastPhoto;
+    document.getElementById('searchInput').oninput = filterGallery;
+    renderGallery();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Слайд 11: Дополнительные задания -->
+        <!-- Слайд 11: Бонус — улучшения -->
         <div class="slide">
             <div class="slide-content">
+                <span class="badge">Дополнительно</span>
+                <span class="badge">Улучшения</span>
                 <h2>⭐ Бонус: улучшения</h2>
-                <p>Если базовый проект готов, попробуй добавить:</p>
-                <ul>
-                    <li>🎨 Возможность удалять конкретную карточку по клику</li>
-                    <li>✏️ Редактировать название фото</li>
-                    <li>💾 Сохранять галерею в <code>localStorage</code> (чтобы данные не терялись)</li>
-                    <li>🖼️ Добавлять реальные изображения (URL картинок)</li>
-                </ul>
                 <div class="task-card">
+                    <h3>Задание: расширить функционал галереи после выполнения базовой версии</h3>
+                    <ul>
+                        <li>Добавить кнопку удаления у каждой отдельной карточки, чтобы можно было удалить конкретное фото по его <code>id</code> с помощью фильтрации массива и повторной отрисовки.</li>
+                        <li>Реализовать редактирование названия существующей карточки.</li>
+                        <li>Подключить сохранение массива карточек в <code>localStorage</code>, чтобы изменения сохранялись после обновления страницы.</li>
+                        <li>Добавить поддержку реальных ссылок на изображения вместо текстовых названий с эмодзи.</li>
+                    </ul>
                     <div class="answer-container">
                         <div class="answer-label">
-                            <span>🔐 Подсказка по удалению карточки:</span>
-                            <button class="unlock-btn" data-answer-id="answerBonus">Показать</button>
+                            <span>🔐 Подсказка (удаление конкретной карточки):</span>
+                            <button type="button" class="unlock-btn" data-answer-id="ans-bonus">Показать ответ</button>
                         </div>
-                        <div id="answerBonus" class="answer-content">
-                            <div class="code-block">
-// При создании карточки добавь кнопку удаления<br>
-card.innerHTML = `&lt;div&gt;${photo.name}&lt;/div&gt;&lt;button onclick="removePhoto(${photo.id})"&gt;❌&lt;/button&gt;`;<br>
-function removePhoto(id) {<br>
-&nbsp;&nbsp;photos = photos.filter(p => p.id !== id);<br>
-&nbsp;&nbsp;renderGallery();<br>
-}
-                            </div>
+                        <div id="ans-bonus" class="answer-content">
+                            <pre>// При создании карточки добавь кнопку удаления
+card.innerHTML = `&lt;div&gt;${photo.name}&lt;/div&gt;&lt;button onclick="removePhoto(${photo.id})"&gt;❌&lt;/button&gt;`;
+
+function removePhoto(id) {
+    photos = photos.filter(p =&gt; p.id !== id);
+    renderGallery();
+}</pre>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Слайд 12: Итоги -->
-        <div class="slide">
+        <!-- Слайд 12: Итоговый слайд -->
+        <div class="slide title-slide">
             <div class="slide-content">
-                <h2>🏆 Поздравляю!</h2>
-                <p>Ты создал полноценное веб-приложение, используя:</p>
-                <div class="grid-demo two-col" style="grid-template-columns: 1fr 1fr; margin-top: 1rem;">
-                    <div>✅ Переменные (let, const)</div>
-                    <div>✅ Массивы и объекты</div>
-                    <div>✅ Функции</div>
-                    <div>✅ DOM-методы (getElementById, createElement)</div>
-                    <div>✅ События (click, input)</div>
-                    <div>✅ Работа с формами</div>
+                <h1>🏆 Поздравляю!</h1>
+                <div class="sub">Ты создал полноценное веб-приложение — интерактивную галерею изображений</div>
+                <div style="margin-top: 2rem; text-align: center;">
+                    <span class="badge">let / const</span>
+                    <span class="badge">Массивы и объекты</span>
+                    <span class="badge">Функции</span>
+                    <span class="badge">DOM</span>
+                    <span class="badge">События</span>
                 </div>
-                <p style="margin-top: 1.5rem;">🚀 <strong>Этот проект объединяет все три темы:</strong> основы JS, функции и работу с DOM. Теперь ты готов к более сложным задачам!</p>
+                <div class="example-block" style="margin-top: 2rem;">
+                    <p>В этом проекте объединены основы JavaScript, функции, работа с DOM и обработка событий пользователя.</p>
+                    <p style="margin-bottom: 0;">🚀 Отличный фундамент для более сложных учебных и практических задач!</p>
+                </div>
             </div>
         </div>
+
     </div>
 
     <!-- Навигация -->
@@ -706,55 +784,192 @@ function removePhoto(id) {<br>
         <button class="nav-btn" id="prevBtn">◀ Назад</button>
         <button class="nav-btn" id="nextBtn">Вперед ▶</button>
     </div>
-    <button class="global-unlock" id="globalUnlockBtn">🔓 Показать все ответы</button>
-    <div class="slide-number" id="slideCounter">Слайд 1 / 12</div>
+    <button class="global-unlock" id="globalUnlockBtn">🔓 Показать все ответы (пароль)</button>
+    <div class="slide-number" id="slideCounter">
+        Слайд <input type="number" id="slideInput" class="slide-input" min="1" value="1" title="Введите номер слайда и нажмите Enter"> / <span id="totalSlidesSpan">1</span>
+    </div>
 </div>
 
 <script>
+    // Запрет копирования, вырезания и контекстного меню на слайдах (кроме поля ввода номера слайда)
+    document.addEventListener('copy', (e) => {
+        if (document.activeElement !== document.getElementById('slideInput')) {
+            e.preventDefault();
+        }
+    });
+    document.addEventListener('cut', (e) => {
+        if (document.activeElement !== document.getElementById('slideInput')) {
+            e.preventDefault();
+        }
+    });
+    document.addEventListener('contextmenu', (e) => {
+        if (document.activeElement !== document.getElementById('slideInput')) {
+            e.preventDefault();
+        }
+    });
+    document.addEventListener('dragstart', (e) => e.preventDefault());
+
     const slides = document.querySelectorAll('.slide');
     const slidesContainer = document.getElementById('slidesContainer');
-    let currentIndex = 0;
     const totalSlides = slides.length;
+    const STORAGE_KEY = 'jsGalleryPresentationSlideIndex';
+    let currentIndex = 0;
 
-    function updateSlide() {
-        slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
-        document.getElementById('slideCounter').innerText = `Слайд ${currentIndex+1} / ${totalSlides}`;
+    const slideInput = document.getElementById('slideInput');
+    const totalSlidesSpan = document.getElementById('totalSlidesSpan');
+
+    function normalizeCodeBlocks(root) {
+        root.querySelectorAll('.code-block, pre').forEach(el => {
+            const lines = el.textContent.split('\n');
+            while (lines.length && lines[0].trim() === '') lines.shift();
+            while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
+            if (lines.length) {
+                lines[0] = lines[0].replace(/^\s+/, '');
+            }
+            el.textContent = lines.join('\n');
+        });
     }
 
-    function nextSlide() { if (currentIndex < totalSlides - 1) { currentIndex++; updateSlide(); } }
-    function prevSlide() { if (currentIndex > 0) { currentIndex--; updateSlide(); } }
+    function saveSlideIndex() {
+        try {
+            localStorage.setItem(STORAGE_KEY, String(currentIndex));
+        } catch (e) { }
+    }
+
+    function updateSlide() {
+        slidesContainer.style.transform = `translateX(${-currentIndex * 100}%)`;
+        slideInput.value = currentIndex + 1;
+        saveSlideIndex();
+    }
+
+    function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+            currentIndex++;
+            updateSlide();
+        }
+    }
+
+    function prevSlide() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateSlide();
+        }
+    }
 
     document.getElementById('nextBtn').addEventListener('click', nextSlide);
     document.getElementById('prevBtn').addEventListener('click', prevSlide);
-    window.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') nextSlide(); if (e.key === 'ArrowLeft') prevSlide(); });
-    updateSlide();
 
-    function showAnswerWithPassword(answerId) {
-        const pwd = prompt("Введите пароль:");
-        if (pwd === "123") {
-            const el = document.getElementById(answerId);
-            if (el) el.classList.add('visible');
-            const btn = document.querySelector(`.unlock-btn[data-answer-id="${answerId}"]`);
-            if (btn) { btn.textContent = "✓ Открыто"; btn.disabled = true; btn.style.opacity = "0.6"; }
-        } else alert("Неверный пароль!");
+    window.addEventListener('keydown', (e) => {
+        if (document.activeElement === slideInput) return;
+        if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 'u', 's'].includes(e.key.toLowerCase())) {
+            e.preventDefault();
+            return;
+        }
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    function goToSlide(n) {
+        n = parseInt(n, 10);
+        if (isNaN(n)) {
+            slideInput.value = currentIndex + 1;
+            return;
+        }
+        n = Math.min(Math.max(n, 1), totalSlides);
+        currentIndex = n - 1;
+        updateSlide();
     }
 
-    document.querySelectorAll('.unlock-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-answer-id');
-            if (document.getElementById(id)?.classList.contains('visible')) { alert("Ответ уже открыт!"); return; }
-            showAnswerWithPassword(id);
-        });
+    slideInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            goToSlide(slideInput.value);
+            slideInput.blur();
+        } else if (e.key === 'Escape') {
+            slideInput.value = currentIndex + 1;
+            slideInput.blur();
+        }
     });
 
-    document.getElementById('globalUnlockBtn').addEventListener('click', () => {
-        const pwd = prompt("Мастер-пароль:");
-        if (pwd === "123") {
-            document.querySelectorAll('.answer-content').forEach(div => div.classList.add('visible'));
-            document.querySelectorAll('.unlock-btn').forEach(btn => { btn.textContent = "✓ Открыто"; btn.disabled = true; btn.style.opacity = "0.6"; });
-            alert("Все ответы открыты!");
-        } else alert("Неверный пароль!");
+    slideInput.addEventListener('blur', () => {
+        goToSlide(slideInput.value);
     });
+
+    slideInput.addEventListener('focus', () => {
+        slideInput.select();
+    });
+
+    function showAnswerWithPassword(answerElementId) {
+        const password = prompt("Введите пароль для просмотра ответа:");
+        if (password === "123") {
+            const answerDiv = document.getElementById(answerElementId);
+            if (answerDiv) {
+                answerDiv.classList.add("visible");
+                const btn = document.querySelector(`.unlock-btn[data-answer-id="${answerElementId}"]`);
+                if (btn) {
+                    btn.textContent = "✓ Ответ открыт";
+                    btn.disabled = true;
+                    btn.style.opacity = "0.6";
+                    btn.style.cursor = "default";
+                }
+            }
+        } else {
+            alert("Неверный пароль! Ответ не показан.");
+        }
+    }
+
+    const globalUnlockBtn = document.getElementById('globalUnlockBtn');
+    globalUnlockBtn.addEventListener('click', () => {
+        const password = prompt("Введите мастер-пароль для показа ВСЕХ ответов:");
+        if (password === "123") {
+            const allAnswerDivs = document.querySelectorAll('.answer-content');
+            let openedCount = 0;
+            allAnswerDivs.forEach(div => {
+                if (!div.classList.contains('visible')) {
+                    div.classList.add('visible');
+                    openedCount++;
+                }
+            });
+            const allBtns = document.querySelectorAll('.unlock-btn');
+            allBtns.forEach(btn => {
+                btn.textContent = "✓ Ответ открыт";
+                btn.disabled = true;
+                btn.style.opacity = "0.6";
+                btn.style.cursor = "default";
+            });
+            alert(`Открыто ${openedCount} ответов!`);
+        } else {
+            alert("Неверный пароль! Ответы не показаны.");
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('unlock-btn')) {
+            const answerId = e.target.getAttribute('data-answer-id');
+            if (answerId) {
+                const answerDiv = document.getElementById(answerId);
+                if (answerDiv && answerDiv.classList.contains('visible')) {
+                    alert("Ответ уже открыт!");
+                    return;
+                }
+                showAnswerWithPassword(answerId);
+            }
+        }
+    });
+
+    normalizeCodeBlocks(slidesContainer);
+    totalSlidesSpan.textContent = totalSlides;
+
+    let savedIndex = NaN;
+    try {
+        savedIndex = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+    } catch (e) { }
+
+    if (Number.isInteger(savedIndex) && savedIndex >= 0 && savedIndex < totalSlides) {
+        currentIndex = savedIndex;
+    }
+
+    updateSlide();
 </script>
 </body>
 </html>
